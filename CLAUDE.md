@@ -53,8 +53,9 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      policy, vulnerability channel, releas
   `plugins/prompt-atlas/.claude-plugin/plugin.json` and the plugin entry in `.claude-plugin/marketplace.json`.
 - Any change inside `plugins/prompt-atlas/` needs a version bump and a `CHANGELOG.md` entry; marketplace users only
   get updates when the version changes. Use semver: patch for text fixes, minor for new modes or references.
-- Pending: release **0.3.1** after the first directory approval, covering the plugin README (examples, privacy,
-  support) and the new `plugin.json` listing fields added after 0.3.0.
+- Pending: **0.4.0** is prepared on the local branch `release/0.4.0` (it also covers the plugin README and
+  `plugin.json` listing changes made after 0.3.0). Merge and push only after the first directory approval and with
+  the maintainer's go-ahead; then notify Anthropic of the material change (new injection rule, updated Claude guidance).
 - Tell Anthropic about material changes after listing (functionality, descriptions, data practices); they may trigger
   a new review (directory policy 3H).
 - The listing icon is fixed after the first submission; do not replace `icon.png` expecting the listing to change.

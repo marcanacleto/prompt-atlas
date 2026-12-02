@@ -12,7 +12,7 @@
       "name": "prompt-atlas",
       "source": "./plugins/prompt-atlas",
       "description": "Writes, improves, audits and ports prompts and instruction files for the model that will run them.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "category": "productivity",
       "homepage": "https://github.com/marcanacleto/prompt-atlas",
       "license": "MIT"

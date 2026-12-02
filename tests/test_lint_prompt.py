@@ -70,6 +70,25 @@ class LintTests(unittest.TestCase):
                                  capture_output=True, text=True)
             self.assertEqual(res.returncode, 2)
 
+    def test_conflict_reports_both_lines(self):
+        text = "Return a JSON object.\nBe concise.\nUse plain words.\nGive a detailed answer.\n"
+        hits = [f for f in lint_prompt.lint(text)["findings"] if f["code"] == "possible-conflict"]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["line"], 2)
+        self.assertIn("lines 2 and 4", hits[0]["message"])
+
+    def test_non_finite_ratio_is_rejected(self):
+        for bad in (float("nan"), float("inf"), 0.0, -1.0):
+            with self.assertRaises(ValueError):
+                lint_prompt.estimate_tokens("abc", bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "p.txt"
+            p.write_text("Return a JSON list of three names.\n", encoding="utf-8")
+            for bad in ("nan", "inf"):
+                res = subprocess.run([sys.executable, "-I", str(SCRIPT), str(p), "--chars-per-token", bad],
+                                     capture_output=True, text=True)
+                self.assertEqual(res.returncode, 2, bad)
+
     def test_strict_returns_one_on_warning(self):
         with tempfile.TemporaryDirectory() as tmp:
             bad = Path(tmp) / "bad.txt"

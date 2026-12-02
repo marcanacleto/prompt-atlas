@@ -12,7 +12,7 @@ Works for English and Portuguese prompts.
 | `no-output-format` | A prompt longer than a sentence or two that never states structure, length, schema or an example (no mention of JSON, YAML, XML, Markdown, table, list, sections, template, CSV, code block) | warn | Add the output contract |
 | `mostly-negative` | Four or more negations (do not, never, avoid, não, nunca, evite) making up more than ~40% of the sentences | info | State what to do, then list the few real exclusions |
 | `duplicate` / `near-duplicate` | The same instruction (6+ words) repeated verbatim or almost verbatim | warn / info | Keep one copy in the most relevant place |
-| `possible-conflict` | Both sides of a pair present: brevity vs. depth (concise/brief vs. detailed/thorough); formal vs. casual; "never ask" vs. "ask for clarification"; "only output JSON/code" vs. "explain/justify" | warn | Pick one, or state which wins and when |
+| `possible-conflict` | Both sides of a pair present: brevity vs. depth (concise/brief vs. detailed/thorough); formal vs. casual; "never ask" vs. "ask for clarification"; "only output JSON/code" vs. "explain/justify". Note the line of each side; words alone do not prove a clash | warn | Read both lines in context; if they clash, pick one or state which wins and when |
 | `long` | More than ~4,000 tokens (estimate characters / 4 for English, / 3.5 for Portuguese or code) | info | Move rarely-used material to files loaded on demand |
 
 Token counts from characters are estimates. When cost matters, count with the vendor's tokenizer.
