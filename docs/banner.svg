@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+  <title id="t">prompt-atlas</title>
+  <desc id="d">A map of model families with the tagline: Prompts that fit the model.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="20" fill="url(#bg)"/>
+  <g stroke="#334155" stroke-width="1" opacity="0.55">
+    <path d="M0 90H1280M0 180H1280M0 270H1280"/>
+    <path d="M160 0V360M320 0V360M480 0V360M640 0V360M800 0V360M960 0V360M1120 0V360"/>
+  </g>
+  <!-- routes between model families -->
+  <g stroke="url(#accent)" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M820 180 L930 90 L1060 150 L1180 70"/>
+    <path d="M820 180 L950 260 L1100 230 L1180 300"/>
+    <path d="M930 90 L950 260"/>
+    <path d="M1060 150 L1100 230"/>
+  </g>
+  <g fill="#0f172a" stroke="url(#accent)" stroke-width="3">
+    <circle cx="820" cy="180" r="16"/>
+    <circle cx="930" cy="90" r="12"/>
+    <circle cx="1060" cy="150" r="12"/>
+    <circle cx="1180" cy="70" r="12"/>
+    <circle cx="950" cy="260" r="12"/>
+    <circle cx="1100" cy="230" r="12"/>
+    <circle cx="1180" cy="300" r="12"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#cbd5e1">
+    <text x="905" y="68">Claude</text>
+    <text x="1040" y="128">GPT</text>
+    <text x="1156" y="48">Gemini</text>
+    <text x="905" y="290">Open-weight</text>
+    <text x="1080" y="260">Image</text>
+    <text x="1156" y="330">Video / Audio</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="72" y="150" font-size="68" font-weight="700" fill="#f8fafc">prompt-atlas</text>
+    <rect x="72" y="172" width="168" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="72" y="222" font-size="26" fill="#e2e8f0">Prompts that fit the model.</text>
+    <text x="72" y="262" font-size="18" fill="#94a3b8">Write, improve, audit and port prompts and instruction files.</text>
+    <text x="72" y="290" font-size="18" fill="#94a3b8">Dated, sourced model guidance. Offline linter. Starter evals.</text>
+  </g>
+</svg>

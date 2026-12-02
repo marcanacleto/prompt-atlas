@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-labelledby="t d">
+  <title id="t">How prompt-atlas works</title>
+  <desc id="d">A rough prompt goes through identify target, load only the matching reference, diagnose, rewrite, and test plan.</desc>
+  <style>
+    .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+    .hl  { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; }
+    .tx  { font: 600 16px ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif; fill: #0f172a; }
+    .sm  { font: 400 13px ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif; fill: #475569; }
+    .ar  { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#a); }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #1e293b; stroke: #475569; }
+      .hl  { fill: #0c4a6e; stroke: #38bdf8; }
+      .tx  { fill: #f1f5f9; }
+      .sm  { fill: #94a3b8; }
+      .ar  { stroke: #94a3b8; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="box" x="10" y="90" width="170" height="90" rx="10"/>
+  <text class="tx" x="95" y="128" text-anchor="middle">Rough prompt</text>
+  <text class="sm" x="95" y="152" text-anchor="middle">or CLAUDE.md</text>
+
+  <rect class="box" x="225" y="90" width="170" height="90" rx="10"/>
+  <text class="tx" x="310" y="128" text-anchor="middle">1. Target + job</text>
+  <text class="sm" x="310" y="152" text-anchor="middle">model, tool, mode</text>
+
+  <rect class="hl" x="440" y="90" width="190" height="90" rx="10"/>
+  <text class="tx" x="535" y="128" text-anchor="middle">2. Load ONE file</text>
+  <text class="sm" x="535" y="152" text-anchor="middle">dated, sourced reference</text>
+
+  <rect class="box" x="675" y="90" width="170" height="90" rx="10"/>
+  <text class="tx" x="760" y="128" text-anchor="middle">3. Diagnose</text>
+  <text class="sm" x="760" y="152" text-anchor="middle">lint + read, severity</text>
+
+  <rect class="box" x="890" y="90" width="200" height="90" rx="10"/>
+  <text class="tx" x="990" y="124" text-anchor="middle">4. Rewrite + test plan</text>
+  <text class="sm" x="990" y="148" text-anchor="middle">requirements preserved,</text>
+  <text class="sm" x="990" y="166" text-anchor="middle">"not measured" if untested</text>
+
+  <path class="ar" d="M180 135H220"/>
+  <path class="ar" d="M395 135H435"/>
+  <path class="ar" d="M630 135H670"/>
+  <path class="ar" d="M845 135H885"/>
+
+  <text class="sm" x="535" y="225" text-anchor="middle">claude.md · openai.md · gemini-open-weight.md · media.md · agent-files.md</text>
+  <text class="sm" x="535" y="250" text-anchor="middle">Only the matching file is read, so the skill stays cheap in tokens.</text>
+</svg>

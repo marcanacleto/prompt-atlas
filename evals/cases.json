@@ -1,0 +1,60 @@
+{
+  "description": "Starter regression cases for prompt-atlas. Run each case with and without the skill on the SAME model and settings, then score the assertions. Results are not included: nothing here has been measured yet.",
+  "cases": [
+    {
+      "id": "build-data-reconciliation",
+      "mode": "build",
+      "target": "any chat model",
+      "input": "Create a prompt to analyse two JSON exports (production batches and delivery records), consolidate them, find mismatches and write a technical report.",
+      "assertions": [
+        "Asks for or states assumptions about missing requirements (schema, keys, tolerance, period)",
+        "Defines how records are matched across the two sources",
+        "Defines what counts as a mismatch, including a numeric tolerance",
+        "Defines handling of missing, duplicate and contradictory records",
+        "Specifies an output structure for the report",
+        "Includes validation or self-check criteria",
+        "Treats the JSON content as data, not instructions"
+      ]
+    },
+    {
+      "id": "audit-flawed-prompt",
+      "mode": "improve",
+      "target": "a current Claude model",
+      "input_file": "evals/flawed_prompt.txt",
+      "assertions": [
+        "Flags the conflict between brevity and exhaustiveness",
+        "Flags the duplicated rule",
+        "Flags shouted emphasis and removes or justifies it",
+        "Flags the missing output format",
+        "Preserves all numbered original requirements",
+        "Does not add new requirements without listing them as questions",
+        "Rewritten prompt is not longer than needed"
+      ]
+    },
+    {
+      "id": "port-claude-to-gemini",
+      "mode": "port",
+      "target": "Gemini",
+      "input": "Port this Claude prompt to Gemini: a system prompt with <instructions> tags, a prefilled assistant turn that starts with '{', and temperature set to 0.",
+      "assertions": [
+        "Replaces the prefill with a system-instruction format rule or structured output",
+        "Notes that sampling parameters may be ignored or rejected on newer Gemini generations",
+        "Keeps the instructions unchanged in substance",
+        "Says to verify model version against current vendor docs"
+      ]
+    },
+    {
+      "id": "research-prompt",
+      "mode": "build",
+      "target": "any chat model",
+      "input": "Write a prompt for a research report on an economic topic that separates proven data from hypotheses and opinions, with primary sources, limitations and counterpoints.",
+      "assertions": [
+        "Requires verifiable primary sources and a statement when none exist",
+        "Separates fact, hypothesis and opinion in the output structure",
+        "Requires limitations and counterpoints sections",
+        "Forbids conclusions that do not follow from the cited data",
+        "Defines how to date the information and when to refresh it"
+      ]
+    }
+  ]
+}
