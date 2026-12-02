@@ -33,7 +33,7 @@ loads only the one you need, and refuses to pretend a rewrite is better until it
 | **Port** | Move a prompt between models: changes mechanics (roles, delimiters, reasoning controls, structured output), not intent, and flags features with no equivalent. |
 | **Audit files** | Review `CLAUDE.md`, `AGENTS.md`, Copilot/Windsurf/Cursor rules, `GEMINI.md` for size, signal and the wrong layer (rule vs skill vs hook). |
 | **Debug / Eval** | Diagnose from a bad output; a small method and starter cases to compare old vs new. |
-| **Lint** | `scripts/lint_prompt.py`: offline, standard-library-only heuristics (vague terms, shouted emphasis, forced chain-of-thought, duplicates, possible conflicts, missing output format, rough token estimate). EN and PT-BR. |
+| **Lint** | `tools/lint_prompt.py` (optional, outside the plugin): offline, standard-library-only heuristics (vague terms, shouted emphasis, forced chain-of-thought, duplicates, possible conflicts, missing output format, rough token estimate). EN and PT-BR. |
 
 ## Install
 
@@ -49,13 +49,13 @@ On older versions, add the marketplace first, then install:
 Update with `/plugin marketplace update prompt-atlas`. As a plugin the skill is named `prompt-atlas:prompt-atlas`.
 If you had copied the folder manually before, delete that copy so the skill is not loaded twice.
 
-**By copying the folder.** The skill is the folder `skills/prompt-atlas`. Copy it into your skills directory.
+**By copying the folder.** The skill is the folder `plugins/prompt-atlas/skills/prompt-atlas`. Copy it into your skills directory.
 
 **macOS / Linux / Git Bash**
 ```bash
 git clone https://github.com/marcanacleto/prompt-atlas.git
 mkdir -p ~/.claude/skills
-cp -r prompt-atlas/skills/prompt-atlas ~/.claude/skills/
+cp -r prompt-atlas/plugins/prompt-atlas/skills/prompt-atlas ~/.claude/skills/
 ```
 
 **Windows PowerShell**
@@ -66,8 +66,7 @@ Copy-Item -Recurse prompt-atlas\skills\prompt-atlas "$HOME\.claude\skills\"
 ```
 
 For a single project, copy it to `.claude/skills/` inside that project instead.
-Remove it by deleting the `prompt-atlas` folder. Read the files before installing: it is a few Markdown files and one
-Python script.
+Remove it by deleting the `prompt-atlas` folder. Read the files before installing: it is Markdown files only.
 
 ## Use it
 
@@ -81,8 +80,8 @@ Ask in plain language; the skill triggers on prompt and instruction-file request
 
 Run the linter directly:
 ```bash
-python skills/prompt-atlas/scripts/lint_prompt.py my_prompt.md
-python skills/prompt-atlas/scripts/lint_prompt.py my_prompt.md --json --chars-per-token 3.5
+python tools/lint_prompt.py my_prompt.md
+python tools/lint_prompt.py my_prompt.md --json --chars-per-token 3.5
 ```
 
 ## How it stays honest
@@ -97,11 +96,13 @@ python skills/prompt-atlas/scripts/lint_prompt.py my_prompt.md --json --chars-pe
 ## Repository layout
 
 ```
-.claude-plugin/            plugin.json, marketplace.json, icon.png
-skills/prompt-atlas/
-  SKILL.md                 entry point (modes, rules, procedure)
-  references/              principles, claude, openai, gemini-open-weight, media, agent-files, audit-and-eval
-  scripts/lint_prompt.py   offline heuristic linter (stdlib only, no network)
+.claude-plugin/marketplace.json   marketplace listing this repo's plugin
+plugins/prompt-atlas/             the plugin (Markdown, JSON and an icon only)
+  .claude-plugin/                 plugin.json, icon.png
+  skills/prompt-atlas/SKILL.md    entry point (modes, rules, procedure)
+  skills/prompt-atlas/references/ principles, claude-models, openai, gemini-open-weight, media, agent-files,
+                                  audit-and-eval, lint-checklist
+tools/lint_prompt.py              optional offline linter (stdlib only, no network); not part of the plugin
 evals/                     starter eval cases (no published results yet)
 tests/                     unit tests and structure checks (run in CI)
 docs/                      banner and diagram

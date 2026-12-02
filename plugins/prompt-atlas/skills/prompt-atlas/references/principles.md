@@ -41,7 +41,7 @@ exceptions live in the per-family files. When a family file contradicts this one
 - Move rarely-used material out of always-loaded files into on-demand files or skills.
 - Standing instruction files (CLAUDE.md, AGENTS.md) are paid for on every request: keep facts the
   model cannot derive from the repo, drop what it can read itself.
-- Count with the vendor's tokenizer when cost matters; `scripts/lint_prompt.py` gives only a rough estimate.
+- Count with the vendor's tokenizer when cost matters; character-based counts are only a rough estimate.
 
 ## Measuring a rewrite
 

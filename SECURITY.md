@@ -1,6 +1,6 @@
 # Security
 
-This project is Markdown plus one offline Python script (`skills/prompt-atlas/scripts/lint_prompt.py`) that uses only
+This project is Markdown plus one offline Python script (`tools/lint_prompt.py`) that uses only
 the standard library, reads the file you pass, and makes no network calls.
 
 Please report vulnerabilities (for example a way the script could execute or exfiltrate data, or instructions in a

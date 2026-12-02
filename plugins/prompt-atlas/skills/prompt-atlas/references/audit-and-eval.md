@@ -17,7 +17,7 @@ Classify each finding as **Blocker** (will cause wrong output), **Risk** (may ca
 | Verification | No self-check, no test command, no done criteria |
 | Cost | Boilerplate, duplicated context, rarely-used content that is always loaded |
 
-Run `scripts/lint_prompt.py` first for cheap candidates, then read the whole prompt: the linter cannot see intent.
+Apply `lint-checklist.md` first for cheap candidates, then read the whole prompt: mechanical checks cannot see intent.
 
 ## Preserve intent
 Before returning a rewrite, list the original requirements (numbered) and confirm each one still appears.

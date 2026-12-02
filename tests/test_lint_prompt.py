@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills" / "prompt-atlas" / "scripts" / "lint_prompt.py"
+SCRIPT = ROOT / "tools" / "lint_prompt.py"
 sys.path.insert(0, str(SCRIPT.parent))
 
 import lint_prompt  # noqa: E402

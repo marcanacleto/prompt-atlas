@@ -11,7 +11,7 @@ A good change includes:
 Do not add unsourced "tips", leaked prompts, or advice from third-party blogs presented as fact (label such items as heuristics).
 
 ## Code and content rules
-- `scripts/lint_prompt.py` stays **standard library only**: no network, no subprocess, no environment access.
+- `tools/lint_prompt.py` stays **standard library only**: no network, no subprocess, no environment access.
 - Keep `SKILL.md` under 500 lines and its description under 1,536 characters (a test enforces this).
 - New reference files must be linked from `SKILL.md` and declare `Last verified: YYYY-MM-DD`.
 - Do not commit credentials, private paths, personal emails or customer data (a test scans for common patterns).

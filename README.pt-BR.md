@@ -33,7 +33,7 @@ família de modelo**, carrega só a que você precisa e não finge que uma reesc
 | **Portar** | Leva um prompt de um modelo a outro: muda a mecânica (papéis, delimitadores, controle de raciocínio, saída estruturada), não a intenção, e avisa quando não há equivalente. |
 | **Auditar arquivos** | Revisa `CLAUDE.md`, `AGENTS.md`, regras de Copilot/Windsurf/Cursor e `GEMINI.md`: tamanho, sinal e camada errada (regra vs skill vs hook). |
 | **Depurar / Avaliar** | Diagnóstico a partir de uma saída ruim; método e casos iniciais para comparar antes e depois. |
-| **Linter** | `scripts/lint_prompt.py`: heurísticas offline, só biblioteca padrão (termos vagos, ênfase em caixa alta, raciocínio passo a passo forçado, duplicatas, possíveis conflitos, falta de formato de saída, estimativa de tokens). Funciona em EN e PT-BR. |
+| **Linter** | `tools/lint_prompt.py` (opcional, fora do plugin): heurísticas offline, só biblioteca padrão (termos vagos, ênfase em caixa alta, raciocínio passo a passo forçado, duplicatas, possíveis conflitos, falta de formato de saída, estimativa de tokens). Funciona em EN e PT-BR. |
 
 ## Instalação
 
@@ -49,13 +49,13 @@ Em versões anteriores, adicione o marketplace e depois instale:
 Para atualizar: `/plugin marketplace update prompt-atlas`. Como plugin, a skill se chama `prompt-atlas:prompt-atlas`.
 Se você já tinha copiado a pasta manualmente, apague essa cópia para a skill não carregar duas vezes.
 
-**Copiando a pasta.** A skill é a pasta `skills/prompt-atlas`. Copie-a para o diretório de skills.
+**Copiando a pasta.** A skill é a pasta `plugins/prompt-atlas/skills/prompt-atlas`. Copie-a para o diretório de skills.
 
 **macOS / Linux / Git Bash**
 ```bash
 git clone https://github.com/marcanacleto/prompt-atlas.git
 mkdir -p ~/.claude/skills
-cp -r prompt-atlas/skills/prompt-atlas ~/.claude/skills/
+cp -r prompt-atlas/plugins/prompt-atlas/skills/prompt-atlas ~/.claude/skills/
 ```
 
 **Windows PowerShell**
@@ -66,7 +66,7 @@ Copy-Item -Recurse prompt-atlas\skills\prompt-atlas "$HOME\.claude\skills\"
 ```
 
 Para um único projeto, copie para `.claude/skills/` dentro dele. Para remover, apague a pasta `prompt-atlas`.
-Leia os arquivos antes de instalar: são alguns arquivos Markdown e um script Python.
+Leia os arquivos antes de instalar: são só arquivos Markdown.
 
 ## Como usar
 
@@ -80,8 +80,8 @@ Peça em linguagem natural; a skill dispara em pedidos sobre prompts e arquivos 
 
 Rodar o linter diretamente:
 ```bash
-python skills/prompt-atlas/scripts/lint_prompt.py meu_prompt.md
-python skills/prompt-atlas/scripts/lint_prompt.py meu_prompt.md --json --chars-per-token 3.5
+python tools/lint_prompt.py meu_prompt.md
+python tools/lint_prompt.py meu_prompt.md --json --chars-per-token 3.5
 ```
 
 ## Como ela se mantém honesta
@@ -97,11 +97,13 @@ python skills/prompt-atlas/scripts/lint_prompt.py meu_prompt.md --json --chars-p
 ## Estrutura do repositório
 
 ```
-.claude-plugin/            plugin.json, marketplace.json, icon.png
-skills/prompt-atlas/
-  SKILL.md                 ponto de entrada (modos, regras, procedimento)
-  references/              principles, claude, openai, gemini-open-weight, media, agent-files, audit-and-eval
-  scripts/lint_prompt.py   linter heurístico offline (só stdlib, sem rede)
+.claude-plugin/marketplace.json   marketplace que lista o plugin deste repositório
+plugins/prompt-atlas/             o plugin (só Markdown, JSON e um ícone)
+  .claude-plugin/                 plugin.json, icon.png
+  skills/prompt-atlas/SKILL.md    ponto de entrada (modos, regras, procedimento)
+  skills/prompt-atlas/references/ principles, claude-models, openai, gemini-open-weight, media, agent-files,
+                                  audit-and-eval, lint-checklist
+tools/lint_prompt.py              linter offline opcional (só stdlib, sem rede); não faz parte do plugin
 evals/                     casos de avaliação iniciais (ainda sem resultados publicados)
 tests/                     testes unitários e de estrutura (rodam no CI)
 docs/                      banner e diagrama

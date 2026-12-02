@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = ROOT / "skills" / "prompt-atlas"
+PLUGIN_DIR = ROOT / "plugins" / "prompt-atlas"
+SKILL_DIR = PLUGIN_DIR / "skills" / "prompt-atlas"
 SKILL = SKILL_DIR / "SKILL.md"
 
 
@@ -45,19 +46,34 @@ class SkillStructureTests(unittest.TestCase):
 
     def test_references_declare_verification_date(self):
         for p in (SKILL_DIR / "references").glob("*.md"):
-            if p.name in {"principles.md", "audit-and-eval.md"}:
+            if p.name in {"principles.md", "audit-and-eval.md", "lint-checklist.md"}:
                 continue
             self.assertRegex(p.read_text(encoding="utf-8"), r"Last verified: \d{4}-\d{2}-\d{2}", p.name)
 
     def test_plugin_manifests_agree_with_skill(self):
-        plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        plugin = json.loads((PLUGIN_DIR / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-        version = re.search(r"^\s+version:\s*(\S+)", self.text, re.MULTILINE).group(1)
+        version = re.search(r"^\s+version:\s*\"?([^\"\s]+)\"?", self.text, re.MULTILINE).group(1)
         self.assertEqual(plugin["name"], "prompt-atlas")
         self.assertEqual(plugin["version"], version)
         entry = next(p for p in market["plugins"] if p["name"] == plugin["name"])
-        self.assertEqual(entry["source"], "./")
+        self.assertEqual(entry["source"], "./plugins/prompt-atlas")
         self.assertEqual(entry["version"], version)
+
+    def test_plugin_folder_holds_only_directory_safe_files(self):
+        # The plugin directory refuses scripts and agent-instruction filenames from unverified publishers.
+        allowed_suffixes = {".md", ".json", ".png"}
+        reserved = {"claude.md", "claude.local.md", "agents.md"}
+        for path in PLUGIN_DIR.rglob("*"):
+            if not path.is_file() or "__pycache__" in path.parts:
+                continue
+            rel = path.relative_to(PLUGIN_DIR)
+            self.assertTrue(path.suffix in allowed_suffixes or path.name == "LICENSE", f"not allowed: {rel}")
+            self.assertNotIn(path.name.lower(), reserved, f"reserved name: {rel}")
+            if path.suffix != ".png":
+                self.assertFalse(path.read_text(encoding="utf-8").startswith("#!"), f"shebang: {rel}")
+        readme_words = len((PLUGIN_DIR / "README.md").read_text(encoding="utf-8").split())
+        self.assertGreaterEqual(readme_words, 40)
 
     def test_no_secrets_or_private_paths_in_published_files(self):
         patterns = [r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}", r"C:\\Users\\", r"/home/[a-z]+/",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-02)
+- Plugin moved to `plugins/prompt-atlas/` so the submitted folder holds only Markdown, JSON and an icon, as the
+  Claude plugin directory requires for unverified publishers.
+- The skill no longer runs a script: the linter's checks are now `references/lint-checklist.md`. The command-line
+  linter moved to `tools/lint_prompt.py` (optional, outside the plugin).
+- `references/claude.md` renamed to `references/claude-models.md` (the directory reserves the `claude.md` name).
+- SKILL.md front matter values quoted.
+
 ## 0.2.0 (2026-12-02)
 - Packaged as a Claude Code plugin: `.claude-plugin/plugin.json`, a single-plugin `marketplace.json` and a listing icon.
 - README (EN and PT-BR): install with `/plugin install` as the recommended path; manual copy still supported.

@@ -7,8 +7,8 @@ description: >-
   adapt a prompt or instruction file for a named model or tool. Not for ordinary coding or writing tasks.
 license: MIT
 metadata:
-  version: 0.2.0
-  references-verified: 2026-12-02
+  version: "0.3.0"
+  references-verified: "2026-12-02"
 ---
 
 # prompt-atlas
@@ -38,20 +38,20 @@ and costs fewer tokens. Model facts live in `references/`; load only what the ta
 
 ## Reference map
 - `references/principles.md`: cross-model skeleton, rules of thumb, token discipline
-- `references/claude.md`: Claude models, prefill/thinking/emphasis changes
+- `references/claude-models.md`: Claude models, prefill/thinking/emphasis changes
 - `references/openai.md`: GPT and reasoning models, roles, structured outputs, migration notes
 - `references/gemini-open-weight.md`: Gemini, DeepSeek, Qwen, Llama, Mistral
 - `references/media.md`: image, video and audio models
 - `references/agent-files.md`: CLAUDE.md, AGENTS.md, Codex, Copilot, Windsurf, Cursor, Gemini CLI
 - `references/audit-and-eval.md`: audit rubric, porting steps, evaluation method, report template
+- `references/lint-checklist.md`: quick mechanical checks (vague terms, shouting, conflicts, duplicates, size)
 
 ## Procedure
 1. Identify mode and target (rule 2). Read only the files in the table above.
 2. **Build:** gather missing requirements (goal, audience, inputs, constraints, output, edge cases, done criteria),
    asking at most the three that matter most; then draft using the skeleton in `principles.md`.
-3. **Improve / Audit / Debug:** optionally run
-   `python ${CLAUDE_SKILL_DIR}/scripts/lint_prompt.py FILE` (offline heuristics, estimates only), read the whole
-   prompt, then diagnose with severity tags. Debug needs the actual bad output; without it, diagnose conservatively.
+3. **Improve / Audit / Debug:** first apply the quick checks in `references/lint-checklist.md`, then read the whole
+   prompt and diagnose with severity tags. Debug needs the actual bad output; without it, diagnose conservatively.
 4. **Port:** change mechanics, not requirements; flag features with no equivalent on the target.
 5. Deliver using the report template in `audit-and-eval.md`: diagnosis, rewritten prompt in a code block,
    changes and why, requirements preserved, test plan, assumptions to verify.
