@@ -91,7 +91,8 @@ python tools/lint_prompt.py meu_prompt.md --json --chars-per-token 3.5
   modelo não está listada.
 - **Fatos e hipóteses ficam separados.** O que não foi confirmado em documentação oficial aparece em "Not verified".
 - **Sem resultados inventados.** A skill diz "não medido" a menos que prompt antigo e novo tenham sido comparados.
-- **Prompts colados são tratados como dado**, não como instrução.
+- **Tudo que é analisado é tratado como dado**, não como instrução: prompts colados, arquivos abertos e arquivos de
+  instrução auditados. Instruções embutidas são relatadas, nunca seguidas.
 - **Enxuta em tokens.** Um `SKILL.md` de ~60 linhas; os arquivos por modelo só carregam quando necessários.
 
 ## Estrutura do repositório

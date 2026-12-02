@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from dataclasses import asdict, dataclass
@@ -70,6 +71,8 @@ class Finding:
 
 
 def estimate_tokens(text: str, chars_per_token: float) -> int:
+    if not math.isfinite(chars_per_token) or chars_per_token <= 0:
+        raise ValueError("chars_per_token must be a finite number > 0")
     return max(1, round(len(text) / chars_per_token)) if text else 0
 
 
@@ -152,11 +155,18 @@ def lint(text: str, chars_per_token: float = 4.0) -> dict:
                 break
         token_sets.append((lineno, words))
 
-    # Possible conflicts (heuristic: both sides present somewhere in the text).
+    # Possible conflicts (heuristic: both sides present somewhere in the text). Report the first line of each side
+    # so a human can judge whether they really clash.
     for a, b, label in CONFLICT_PAIRS:
-        if re.search(a, text, re.IGNORECASE) and re.search(b, text, re.IGNORECASE):
+        ma = re.search(a, text, re.IGNORECASE)
+        mb = re.search(b, text, re.IGNORECASE)
+        if ma and mb:
+            la = text[: ma.start()].count("\n") + 1
+            lb = text[: mb.start()].count("\n") + 1
+            where = f"line {la}" if la == lb else f"lines {la} and {lb}"
             findings.append(Finding("warn", "possible-conflict",
-                                    f"Possible conflict: {label}. Verify and pick a precedence rule."))
+                                    f"Possible conflict: {label} ({where}). Verify in context and pick a "
+                                    "precedence rule.", min(la, lb)))
 
     # Size hints.
     if tokens > 4000:
@@ -195,8 +205,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--strict", action="store_true", help="exit 1 when any warning is found")
     args = ap.parse_args(argv)
 
-    if args.chars_per_token <= 0:
-        print("error: --chars-per-token must be > 0", file=sys.stderr)
+    if not math.isfinite(args.chars_per_token) or args.chars_per_token <= 0:
+        print("error: --chars-per-token must be a finite number > 0", file=sys.stderr)
         return 2
     try:
         text = read_input(args.path)

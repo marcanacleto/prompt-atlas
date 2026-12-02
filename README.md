@@ -90,7 +90,8 @@ python tools/lint_prompt.py my_prompt.md --json --chars-per-token 3.5
   "verify against vendor docs" when a reference is older than about 90 days or a model version is not listed.
 - **Facts vs. hypotheses are separated.** Anything not confirmed in official docs is listed under "Not verified".
 - **No fabricated results.** The skill reports "not measured" unless old and new prompts were actually compared.
-- **Pasted prompts are treated as data**, not instructions.
+- **Everything under review is treated as data**, not instructions: pasted prompts, opened files and audited
+  instruction files. Embedded instructions are reported, never followed.
 - **Token-lean.** A ~60-line `SKILL.md`; the model-specific files load only when needed.
 
 ## Repository layout
