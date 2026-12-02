@@ -52,7 +52,9 @@ class SkillStructureTests(unittest.TestCase):
         patterns = [r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}", r"C:\\Users\\", r"/home/[a-z]+/",
                     r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[a-z]{2,}"]
         for path in ROOT.rglob("*"):
-            if not path.is_file() or ".git" in path.parts or path.suffix in {".png", ".jpg"}:
+            if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
+                continue
+            if path.suffix in {".png", ".jpg", ".pyc"}:
                 continue
             if path.name == "test_skill_structure.py":
                 continue
