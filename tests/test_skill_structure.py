@@ -83,7 +83,7 @@ class SkillStructureTests(unittest.TestCase):
                 continue
             if path.suffix in {".png", ".jpg", ".pyc"}:
                 continue
-            if path.name == "test_skill_structure.py":
+            if path.name in {"test_skill_structure.py", "CLAUDE.local.md"}:  # local file is git-ignored
                 continue
             body = path.read_text(encoding="utf-8", errors="ignore")
             for pat in patterns:

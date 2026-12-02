@@ -1,7 +1,7 @@
 # Contributing
 
 ## Most useful: fix or extend a model reference
-Each file in `skills/prompt-atlas/references/` has a `Last verified` date and source URLs.
+Each file in `plugins/prompt-atlas/skills/prompt-atlas/references/` has a `Last verified` date and source URLs.
 
 A good change includes:
 1. The claim, scoped to a **model name and version**.
