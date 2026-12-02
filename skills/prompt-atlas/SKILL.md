@@ -7,7 +7,7 @@ description: >-
   adapt a prompt or instruction file for a named model or tool. Not for ordinary coding or writing tasks.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   references-verified: 2026-12-02
 ---
 

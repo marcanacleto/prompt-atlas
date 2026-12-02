@@ -1,3 +1,4 @@
+import json
 import re
 import unittest
 from pathlib import Path
@@ -47,6 +48,16 @@ class SkillStructureTests(unittest.TestCase):
             if p.name in {"principles.md", "audit-and-eval.md"}:
                 continue
             self.assertRegex(p.read_text(encoding="utf-8"), r"Last verified: \d{4}-\d{2}-\d{2}", p.name)
+
+    def test_plugin_manifests_agree_with_skill(self):
+        plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        version = re.search(r"^\s+version:\s*(\S+)", self.text, re.MULTILINE).group(1)
+        self.assertEqual(plugin["name"], "prompt-atlas")
+        self.assertEqual(plugin["version"], version)
+        entry = next(p for p in market["plugins"] if p["name"] == plugin["name"])
+        self.assertEqual(entry["source"], "./")
+        self.assertEqual(entry["version"], version)
 
     def test_no_secrets_or_private_paths_in_published_files(self):
         patterns = [r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}", r"C:\\Users\\", r"/home/[a-z]+/",

@@ -1,0 +1,13 @@
+{
+  "name": "prompt-atlas",
+  "version": "0.2.0",
+  "description": "Writes, improves, audits and ports prompts and instruction files (system prompts, CLAUDE.md, AGENTS.md, editor rules, image/video/audio prompts) using dated, sourced guidance per model family: Claude, GPT, Gemini, open-weight and media models.",
+  "author": {
+    "name": "marcanacleto",
+    "url": "https://github.com/marcanacleto"
+  },
+  "homepage": "https://github.com/marcanacleto/prompt-atlas",
+  "repository": "https://github.com/marcanacleto/prompt-atlas",
+  "license": "MIT",
+  "keywords": ["prompt-engineering", "prompts", "claude-md", "agents-md", "system-prompt", "linter", "skills"]
+}

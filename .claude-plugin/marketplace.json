@@ -1,0 +1,21 @@
+{
+  "name": "prompt-atlas",
+  "owner": {
+    "name": "marcanacleto",
+    "url": "https://github.com/marcanacleto"
+  },
+  "metadata": {
+    "description": "prompt-atlas: model-aware prompt and instruction-file skill for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "prompt-atlas",
+      "source": "./",
+      "description": "Writes, improves, audits and ports prompts and instruction files for the model that will run them.",
+      "version": "0.2.0",
+      "category": "productivity",
+      "homepage": "https://github.com/marcanacleto/prompt-atlas",
+      "license": "MIT"
+    }
+  ]
+}

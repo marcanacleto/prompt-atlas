@@ -37,7 +37,19 @@ família de modelo**, carrega só a que você precisa e não finge que uma reesc
 
 ## Instalação
 
-A skill é a pasta `skills/prompt-atlas`. Copie-a para o diretório de skills.
+**Como plugin (recomendado).** Este repositório também é um marketplace de plugins. No Claude Code 2.1.275 ou mais novo:
+```
+/plugin install prompt-atlas --marketplace marcanacleto/prompt-atlas
+```
+Em versões anteriores, adicione o marketplace e depois instale:
+```
+/plugin marketplace add marcanacleto/prompt-atlas
+/plugin install prompt-atlas@prompt-atlas
+```
+Para atualizar: `/plugin marketplace update prompt-atlas`. Como plugin, a skill se chama `prompt-atlas:prompt-atlas`.
+Se você já tinha copiado a pasta manualmente, apague essa cópia para a skill não carregar duas vezes.
+
+**Copiando a pasta.** A skill é a pasta `skills/prompt-atlas`. Copie-a para o diretório de skills.
 
 **macOS / Linux / Git Bash**
 ```bash
@@ -85,6 +97,7 @@ python skills/prompt-atlas/scripts/lint_prompt.py meu_prompt.md --json --chars-p
 ## Estrutura do repositório
 
 ```
+.claude-plugin/            plugin.json, marketplace.json, icon.png
 skills/prompt-atlas/
   SKILL.md                 ponto de entrada (modos, regras, procedimento)
   references/              principles, claude, openai, gemini-open-weight, media, agent-files, audit-and-eval
