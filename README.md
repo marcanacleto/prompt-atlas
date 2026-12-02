@@ -62,7 +62,7 @@ cp -r prompt-atlas/plugins/prompt-atlas/skills/prompt-atlas ~/.claude/skills/
 ```powershell
 git clone https://github.com/marcanacleto/prompt-atlas.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse prompt-atlas\skills\prompt-atlas "$HOME\.claude\skills\"
+Copy-Item -Recurse prompt-atlas\plugins\prompt-atlas\skills\prompt-atlas "$HOME\.claude\skills\"
 ```
 
 For a single project, copy it to `.claude/skills/` inside that project instead.
