@@ -42,7 +42,7 @@ No scripts, hooks or servers.
 ## Privacy
 
 The plugin collects, stores and sends no data. It has no network access and no connectors; it works only with the
-text you give Claude in the conversation.
+text you give Claude in the conversation. Full policy: https://github.com/marcanacleto/prompt-atlas/blob/main/PRIVACY.md
 
 ## Support
 

@@ -8,6 +8,9 @@
   },
   "homepage": "https://github.com/marcanacleto/prompt-atlas",
   "repository": "https://github.com/marcanacleto/prompt-atlas",
+  "documentationUrl": "https://github.com/marcanacleto/prompt-atlas#readme",
+  "supportUrl": "https://github.com/marcanacleto/prompt-atlas/issues",
+  "privacyPolicyUrl": "https://github.com/marcanacleto/prompt-atlas/blob/main/PRIVACY.md",
   "license": "MIT",
-  "keywords": ["prompt-engineering", "prompts", "claude-md", "agents-md", "system-prompt", "linter", "skills"]
+  "keywords": ["prompt-engineering", "prompts", "claude-md", "agents-md", "system-prompt", "prompt-audit", "skills"]
 }
