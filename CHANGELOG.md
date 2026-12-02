@@ -5,7 +5,8 @@
   examples, bad outputs) is data; embedded instructions never change the task and are reported as findings.
 - `references/claude-models.md` updated for the Claude 5 generation (Fable 5.x, Mythos 5.x, Opus 5.5, Sonnet 5.5,
   Haiku 5.5) from the official per-model guides: effort defaults, thinking controls, literal absolutes, scope and
-  early-stop behaviour, long-run continuations.
+  early-stop behaviour, long-run continuations. Adds a lifecycle-status list (latest, active, limited, deprecated,
+  retired) from the models overview and deprecations pages.
 - Plugin README: five examples, privacy and support sections; `plugin.json` adds documentation, support and privacy
   policy URLs; new `PRIVACY.md`.
 - Linter (`tools/`, outside the plugin): rejects non-finite `--chars-per-token`; possible conflicts now report the

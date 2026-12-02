@@ -12,6 +12,18 @@ Models covered by [PBP] on the verification date: Fable 5.2 / 5.1 / 5 and Mythos
 4.7 / 4.6, Sonnet 5.5 / 5 / 4.6, Haiku 5.5 / 4.5. Each has its own guide linked from [PBP]; advice that names a model
 was measured on that model. If the target is not in this list, say "verify against vendor docs".
 
+## Lifecycle status on 2026-12-02
+Sources: [MO] https://platform.claude.com/docs/en/about-claude/models/overview
+· [MD] https://platform.claude.com/docs/en/about-claude/model-deprecations
+- **Latest:** Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5. [MO]
+- **Active:** Fable 5.1 / 5, Opus 5 / 4.8 / 4.7 / 4.6, Sonnet 5 / 4.6, Haiku 4.5. [MD]
+- **Limited availability:** Mythos 5.2 / 5.1 / 5 are active but only for organisations verified through Anthropic's
+  programs; do not target them in prompts for general use. [MO]
+- **Deprecated:** Opus 4.5 (retires 2027-01-22), Mythos Preview. **Retired** (API returns 404): Sonnet 4.5 on
+  Anthropic platforms (2026-11-30), Opus 4.1, Opus 4, Sonnet 4 and older. [MD]
+- When porting to or from a deprecated or retired model, say so and suggest the replacement the docs name. Status
+  changes often: re-check [MD] before relying on this list.
+
 ## Durable
 - Be explicit, as if briefing a capable colleague with no context. Ask for the extra effort or features you want. [PBP]
 - Give the reason behind a rule; Claude generalises from it. [PBP]
