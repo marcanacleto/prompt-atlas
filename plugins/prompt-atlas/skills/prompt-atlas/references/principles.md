@@ -32,7 +32,12 @@ exceptions live in the per-family files. When a family file contradicts this one
   it helps prompt caching on most APIs.
 - **Right altitude.** Specific enough to steer, general enough not to be a brittle if/else tree.
   Start minimal, run it, then add only what fixes observed failures.
-- **Verify, do not trust.** Give the model a way to check its own work (tests, schema validation, a rubric).
+- **Verify, do not trust.** Give the model a way to check its own work that returns pass or fail (tests, schema
+  validation, a build exit code, a rubric) and ask for the evidence. For coding agents this line usually beats
+  any amount of extra instruction (documented for Claude Code; see `agent-files.md`).
+- **Do not script what the agent already does.** Current agentic models (documented for Claude) pick their own tools
+  and steps; describe the goal,
+  the constraints and the check, and leave out step-by-step tool recipes unless a failure was observed.
 
 ## Token discipline
 

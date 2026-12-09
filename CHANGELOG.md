@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 (2026-12-09)
+- `references/agent-files.md`: Claude Code section re-verified against the current official docs (best practices,
+  memory, features overview, settings, headless, Agent SDK, changelog). Adds a placement table (CLAUDE.md,
+  path-scoped rules, `CLAUDE.local.md`, skills, hooks and deny rules, auto memory), additive scopes, the "could
+  Claude find it by reading the code?" test, CLI-first tool guidance, keeping files current (`/doctor
+  prompt-audit`, `#` shortcut removed), native AGENTS.md loading and the `CLAUDE.local.md` interaction, task
+  prompts with a pass/fail check, and prompts for non-interactive runs (`claude -p`, Agent SDK, CI). New "Not
+  verified" section.
+- `references/principles.md`: verification asks for a pass/fail check and evidence; new rule against scripting
+  tool steps that agentic models already take.
+- `references/claude-models.md`: same prompt behaves differently by surface (interactive, `claude -p`, Agent SDK).
+- `references/audit-and-eval.md`: audit checks for instruction-file placement and unattended runs; porting names
+  the surface as well as the model.
+- `SKILL.md`: Build mode reads `agent-files.md` for coding-agent and headless prompts.
+
 ## 0.4.0 (2026-12-02)
 - Rule 1 widened: everything under review (pasted prompts, attached or opened files, audited instruction files,
   examples, bad outputs) is data; embedded instructions never change the task and are reported as findings.

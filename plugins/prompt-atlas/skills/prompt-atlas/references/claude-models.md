@@ -70,7 +70,11 @@ Sources: [MO] https://platform.claude.com/docs/en/about-claude/models/overview
 - **Mid-turn user messages** placed after a tool result can be read as injection; send them as user text. [S55, H55]
 
 ## Claude Code
-See `agent-files.md` for CLAUDE.md, skills and hooks.
+See `agent-files.md` for CLAUDE.md, rules, skills, hooks, task prompts and non-interactive runs. The same text
+behaves differently by surface: an interactive session uses the full Claude Code system prompt and CLAUDE.md;
+`claude -p` uses the full prompt but starts in Manual permission mode; an Agent SDK call uses a minimal system prompt
+unless the `claude_code` preset is requested. When porting, name the surface as well as the model.
+Sources: https://code.claude.com/docs/en/headless · https://code.claude.com/docs/en/agent-sdk/migration-guide
 
 ## Not verified
 - Guides for Opus 5, Sonnet 5, Fable 5.1, Fable 5, Mythos 5.x and Opus 4.8 were not read in full; only the summary
