@@ -55,10 +55,10 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      política de privacidade, canal de vu
 - Qualquer mudança dentro de `plugins/prompt-atlas/` exige subir a versão e registrar no `CHANGELOG.md`; quem instalou
   pelo marketplace só recebe atualização quando a versão muda. Usar semver: patch para correções de texto, minor para
   modos ou referências novos.
-- Versão na `main`: **0.4.0** (2026-12-02), publicada com a primeira revisão do diretório ainda aberta, a pedido do
-  mantenedor. A **0.5.0** (2026-12-09, orientação do Claude Code reverificada, checagens de posicionamento e de
-  execução sem interação) está pronta na branch `release/0.5.0` e aguarda aprovação do mantenedor para o merge.
-  Depois do merge, enviar pelo portal se ele não pegar sozinho e informar a mudança relevante.
+- Versão atual: **0.5.0** (2026-12-09, PR #3, orientação do Claude Code reverificada, checagens de posicionamento e
+  de execução sem interação), mesclada na `main` a pedido do mantenedor. A anterior, 0.4.0 (2026-12-02), foi para a
+  `main` com a primeira revisão do diretório ainda aberta. Se o portal não pegar a 0.5.0 sozinho, enviar por lá e
+  informar a mudança relevante.
 - Os lançamentos até aqui passam por PR na `main`; não usamos tags git nem releases do GitHub.
 - Avisar a Anthropic sobre mudanças relevantes depois de listado (funções, descrições, tratamento de dados); elas
   podem gerar nova revisão (política do diretório, 3H).
