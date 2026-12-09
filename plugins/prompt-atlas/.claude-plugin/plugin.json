@@ -1,6 +1,6 @@
 {
   "name": "prompt-atlas",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Writes, improves, audits and ports prompts and instruction files (system prompts, CLAUDE.md, AGENTS.md, editor rules, image/video/audio prompts) using dated, sourced guidance per model family: Claude, GPT, Gemini, open-weight and media models.",
   "author": {
     "name": "marcanacleto",

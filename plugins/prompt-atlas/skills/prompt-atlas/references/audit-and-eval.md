@@ -15,6 +15,8 @@ Classify each finding as **Blocker** (will cause wrong output), **Risk** (may ca
 | Model fit | Technique outdated for the target model (see its reference file) |
 | Safety of inputs | Untrusted text mixed with instructions without delimiters |
 | Verification | No self-check, no test command, no done criteria |
+| Placement (instruction files) | Rule in the wrong layer: always-loaded text that belongs in a path-scoped rule or skill, a zero-exception rule written as text instead of a hook or deny rule, personal paths in a shared file, content the agent can read from the repo |
+| Unattended runs | Headless or CI prompt with no output contract, no stop condition, or untrusted issue text pasted as instructions |
 | Cost | Boilerplate, duplicated context, rarely-used content that is always loaded |
 
 Apply `lint-checklist.md` first for cheap candidates, then read the whole prompt: mechanical checks cannot see intent.
@@ -26,8 +28,9 @@ list suggested additions separately as questions.
 
 ## Porting a prompt between models
 1. Read the source and target reference files.
-2. Keep the requirements; change only mechanics: roles/message layout, delimiters, reasoning controls,
-   structured-output mechanism, emphasis style, sampling parameters, caching order.
+2. Keep the requirements; change only mechanics: surface (chat, API, interactive agent, headless run),
+   roles/message layout, delimiters, reasoning controls, structured-output mechanism, emphasis style, sampling
+   parameters, caching order.
 3. Flag anything with no equivalent on the target (for example prefill, `temperature` on newer models,
    system prompts on some reasoning models) and say what replaces it.
 4. Deliver the port plus a checklist of behaviours to test on the target.

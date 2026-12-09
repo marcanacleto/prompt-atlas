@@ -53,9 +53,10 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      policy, vulnerability channel, releas
   `plugins/prompt-atlas/.claude-plugin/plugin.json` and the plugin entry in `.claude-plugin/marketplace.json`.
 - Any change inside `plugins/prompt-atlas/` needs a version bump and a `CHANGELOG.md` entry; marketplace users only
   get updates when the version changes. Use semver: patch for text fixes, minor for new modes or references.
-- Current release: **0.4.0** (2026-12-02), published to `main` while the first directory review was still open, at
-  the maintainer's request. If the portal does not pick it up on its own, submit the latest version there and note
-  the material change (wider untrusted-content rule, Claude 5 guidance).
+- Current release on `main`: **0.4.0** (2026-12-02), published while the first directory review was still open, at
+  the maintainer's request. **0.5.0** (2026-12-09, Claude Code guidance re-verified, placement and headless checks)
+  is prepared on branch `release/0.5.0` and waits for the maintainer's approval to merge. After merging, submit it in
+  the portal if it is not picked up on its own and note the material change.
 - Releases so far go through a PR into `main`; no git tags or GitHub releases are used.
 - Tell Anthropic about material changes after listing (functionality, descriptions, data practices); they may trigger
   a new review (directory policy 3H).
