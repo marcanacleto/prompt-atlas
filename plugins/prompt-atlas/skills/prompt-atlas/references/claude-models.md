@@ -72,7 +72,7 @@ Sources: [MO] https://platform.claude.com/docs/en/about-claude/models/overview
 ## Claude Code
 See `agent-files.md` for CLAUDE.md, rules, skills, hooks, task prompts and non-interactive runs. The same text
 behaves differently by surface: an interactive session uses the full Claude Code system prompt and CLAUDE.md;
-`claude -p` uses the full prompt but starts in Manual permission mode; an Agent SDK call uses a minimal system prompt
+print mode (non-interactive) uses the full prompt but starts in Manual permission mode; an Agent SDK call uses a minimal system prompt
 unless the `claude_code` preset is requested. When porting, name the surface as well as the model.
 Sources: https://code.claude.com/docs/en/headless · https://code.claude.com/docs/en/agent-sdk/migration-guide
 

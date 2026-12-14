@@ -6,12 +6,6 @@ actually run them: Claude, GPT, Gemini, open-weight models, and image/video/audi
 It keeps dated, sourced notes per model family, loads only the one a task needs, and reports "not measured" instead of
 claiming a rewrite is better before it has been compared.
 
-## Install
-
-```
-/plugin install prompt-atlas --marketplace marcanacleto/prompt-atlas
-```
-
 ## What it does
 
 | Mode | Use it for |

@@ -26,7 +26,7 @@ Sources: https://aistudio.google.com/docs/prompting-strategies · /thinking · /
   are enforced, others are silently stripped, so validate in code. Deep schemas can return 400.
 - **Caching:** cached content before the variable query, order fixed; implicit caching needs a large shared prefix.
 - **Multimodal:** treat modalities as equal inputs and reference each one explicitly in the instruction.
-- **Gemini CLI:** `GEMINI.md` globally (`~/.gemini/GEMINI.md`), per workspace, and loaded near accessed files;
+- **Gemini CLI:** `GEMINI.md` globally (in the user's Gemini folder), per workspace, and loaded near accessed files;
   supports `@file.md` imports; `/memory show` and `/memory reload`.
 
 ## DeepSeek
