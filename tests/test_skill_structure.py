@@ -75,6 +75,23 @@ class SkillStructureTests(unittest.TestCase):
         readme_words = len((PLUGIN_DIR / "README.md").read_text(encoding="utf-8").split())
         self.assertGreaterEqual(readme_words, 40)
 
+    def test_plugin_text_has_no_commands_or_config_names(self):
+        # The directory's automated review matches words: install steps, download/shell commands, package-manager
+        # names, $VARIABLES, CLI flags, home-folder paths and config/credential file names are refused in any
+        # plugin file, the README and plugin.json included. Links (URLs) are allowed.
+        banned = [
+            r"(?im)^#+\s*install", r"/plugin install", r"\b(?:npm|npx|pnpm|yarn|pipx?|brew|apt(?:-get)?|winget)\b",
+            r"\b(?:curl|wget|sudo|chmod)\b", r"git clone", r"\$\{?[A-Z_][A-Z0-9_]+", r"\bclaude -p\b",
+            r"`-{1,2}[a-z]", r"~/", r"\b[A-Z][A-Z0-9]*_HOME\b",
+            r"\.mcp\.json|settings(?:\.local)?\.json|\.env\b|credentials?\.json|\.npmrc|\.netrc",
+        ]
+        for path in PLUGIN_DIR.rglob("*"):
+            if not path.is_file() or path.suffix not in {".md", ".json"}:
+                continue
+            body = re.sub(r"https?://\S+", "", path.read_text(encoding="utf-8"))
+            for pat in banned:
+                self.assertIsNone(re.search(pat, body), f"{pat} in {path.relative_to(PLUGIN_DIR)}")
+
     def test_no_secrets_or_private_paths_in_published_files(self):
         patterns = [r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{20,}", r"C:\\Users\\", r"/home/[a-z]+/",
                     r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[a-z]{2,}"]

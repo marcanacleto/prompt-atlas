@@ -36,10 +36,14 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      policy, vulnerability channel, releas
    - only `.md`, `.json`, `.png` and `LICENSE`; no scripts, binaries, hooks, MCP servers or `#!` lines;
    - no file named `CLAUDE.md`, `CLAUDE.local.md` or `AGENTS.md` in any letter case (reference files must use other
      names, for example `claude-models.md`);
-   - no text that tells the user or Claude to download or install code (`git clone`, `curl`, `pip install`, `npx`);
-     the only install line allowed there is `/plugin install`;
+   - no install section or install line at all (not even `/plugin install`): the directory shows installation itself;
+   - no download or shell commands, package-manager names, CLI flags (anything like a double-dash option),
+     `$VARIABLES` or `*_HOME` names, home-folder paths (tilde-slash) or config/credential file names (the MCP config
+     file, settings files, env files). The automated review matches words, so describe these in plain words instead
+     ("print mode", "the project-scope MCP configuration"). URLs are fine. This was the reason the directory
+     refused the version submitted in December 2026;
    - `README.md` of at least 40 words with at least three working examples (directory policy 3E).
-   A test enforces the file-type, name, shebang and word-count rules.
+   Tests enforce the file-type, name, shebang, word-count and banned-text rules.
 4. **The skill must stay policy-compliant:** it never runs scripts or tools on its own initiative; never tells Claude
    to fetch instructions from GitHub or any external source; contains no hidden, encoded or zero-width text; does not
    use memory, chat history or cross-session persistence; does not teach how to bypass Claude's safety measures or
@@ -53,10 +57,10 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      policy, vulnerability channel, releas
   `plugins/prompt-atlas/.claude-plugin/plugin.json` and the plugin entry in `.claude-plugin/marketplace.json`.
 - Any change inside `plugins/prompt-atlas/` needs a version bump and a `CHANGELOG.md` entry; marketplace users only
   get updates when the version changes. Use semver: patch for text fixes, minor for new modes or references.
-- Current release: **0.5.0** (2026-12-09, PR #3, Claude Code guidance re-verified, placement and headless checks),
-  merged to `main` at the maintainer's request. The previous release, 0.4.0 (2026-12-02), went to `main` while the
-  first directory review was still open. If the portal does not pick up 0.5.0 on its own, submit it there and note
-  the material change.
+- Current release: **0.5.1** (2026-12-14): text-only fix after the directory refused the submitted version for
+  "commands in plugin text". Previous: 0.5.0 (2026-12-09, Claude Code guidance re-verified) and 0.4.0 (2026-12-02).
+  After merging, submit the latest version in the portal; if it is refused again, open the failing check to see the
+  exact words before changing anything else, or use the one-time appeal.
 - Releases so far go through a PR into `main`; no git tags or GitHub releases are used.
 - Tell Anthropic about material changes after listing (functionality, descriptions, data practices); they may trigger
   a new review (directory policy 3H).

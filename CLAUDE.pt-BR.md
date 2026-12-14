@@ -36,10 +36,14 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      política de privacidade, canal de vu
    - só `.md`, `.json`, `.png` e `LICENSE`; nada de scripts, binários, hooks, servidores MCP ou linhas `#!`;
    - nenhum arquivo chamado `CLAUDE.md`, `CLAUDE.local.md` ou `AGENTS.md`, em qualquer caixa (referências usam outros
      nomes, como `claude-models.md`);
-   - nenhum texto que mande o usuário ou o Claude baixar ou instalar código (`git clone`, `curl`, `pip install`,
-     `npx`); a única linha de instalação permitida ali é `/plugin install`;
+   - nenhuma seção ou linha de instalação (nem `/plugin install`): o diretório já mostra como instalar;
+   - nada de comandos de download ou shell, nomes de gerenciador de pacotes, flags de linha de comando (qualquer coisa
+     parecida com opção de dois hífens), `$VARIAVEIS` ou nomes `*_HOME`, caminhos da pasta do usuário (til-barra) ou
+     nomes de arquivos de configuração e credenciais (o arquivo de configuração MCP, arquivos de settings, arquivos
+     env). A revisão automática compara palavras, então descrever por extenso ("print mode", "a configuração MCP do
+     projeto"). URLs podem ficar. Foi esse o motivo da recusa da versão enviada em dezembro de 2026;
    - `README.md` com pelo menos 40 palavras e pelo menos três exemplos funcionais (política do diretório, 3E).
-   Um teste garante as regras de tipo de arquivo, nome, shebang e número de palavras.
+   Testes garantem as regras de tipo de arquivo, nome, shebang, número de palavras e texto proibido.
 4. **A skill precisa continuar dentro da política:** nunca roda scripts ou ferramentas por conta própria; nunca manda
    o Claude buscar instruções no GitHub ou em outra fonte externa; não tem texto oculto, codificado ou de largura zero;
    não usa memória, histórico de conversa nem persistência entre sessões; não ensina a contornar proteções ou system
@@ -55,10 +59,10 @@ PRIVACY.md, SECURITY.md, CHANGELOG.md      política de privacidade, canal de vu
 - Qualquer mudança dentro de `plugins/prompt-atlas/` exige subir a versão e registrar no `CHANGELOG.md`; quem instalou
   pelo marketplace só recebe atualização quando a versão muda. Usar semver: patch para correções de texto, minor para
   modos ou referências novos.
-- Versão atual: **0.5.0** (2026-12-09, PR #3, orientação do Claude Code reverificada, checagens de posicionamento e
-  de execução sem interação), mesclada na `main` a pedido do mantenedor. A anterior, 0.4.0 (2026-12-02), foi para a
-  `main` com a primeira revisão do diretório ainda aberta. Se o portal não pegar a 0.5.0 sozinho, enviar por lá e
-  informar a mudança relevante.
+- Versão atual: **0.5.1** (2026-12-14): correção só de texto depois que o diretório recusou a versão enviada por
+  "comandos no texto do plugin". Anteriores: 0.5.0 (2026-12-09, orientação do Claude Code reverificada) e 0.4.0
+  (2026-12-02). Depois do merge, enviar a versão mais recente no portal; se for recusada de novo, abrir a checagem
+  que falhou para ver as palavras exatas antes de mudar outra coisa, ou usar o recurso (uma vez só).
 - Os lançamentos até aqui passam por PR na `main`; não usamos tags git nem releases do GitHub.
 - Avisar a Anthropic sobre mudanças relevantes depois de listado (funções, descrições, tratamento de dados); elas
   podem gerar nova revisão (política do diretório, 3H).

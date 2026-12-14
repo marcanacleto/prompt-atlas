@@ -10,12 +10,12 @@ parameters and syntax belong to the vendor's live docs, not to this file. Transf
 - Editing: say explicitly what must stay unchanged; refer to multiple inputs by position ("image 1").
 - Negative prompts are not universal. FLUX: not supported, describe the positive opposite instead
   (https://docs.bfl.ai/guides/prompting_summary). Midjourney: naming what you do not want can backfire,
-  and `--no` is a weight (search-snippet level evidence). Others: check the vendor.
+  and its "no" parameter acts as a weight (search-snippet level evidence). Others: check the vendor.
 - Parameters (aspect ratio, size, quality) live either at the end of the prompt (Midjourney) or in API fields
   (OpenAI, Gemini). Do not put API fields into prose or the reverse.
 
 ## Vendor notes (as of 2026-12, version-scoped)
-- **Midjourney:** docs showed V8.2 as default; `--sref` works on V6+; `--oref` is documented for V7 and replaced by an
+- **Midjourney:** docs showed V8.2 as default; the style-reference parameter (sref) works on V6+; the omni-reference parameter (oref) is documented for V7 and replaced by an
   Edit model on V8.x. Syntax is Midjourney-specific. (Official page could not be fetched; secondary evidence.)
 - **OpenAI image models:** the `gpt-image-2.5` family was documented, with a `complexity` setting for dense text/layout;
   in the Responses API the mainline model may rewrite your prompt (`revised_prompt`).

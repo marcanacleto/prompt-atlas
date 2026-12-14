@@ -17,15 +17,15 @@ prompt. Specific, concise instructions are followed more reliably. [MEM]
 out. Keep exact test/typecheck/lint commands, misleading code, decisions not visible in the repo, and anything
 corrected twice. Drop architecture, file layout and dependency lists. The most useful single line is usually the
 command that verifies the work. After `/init` the work is mostly removing lines. [BP]
-- Name the team's tools rather than documenting them: a CLI is usually enough ("pointing it at `--help` is
-  enough"); use MCP for systems without a CLI; put "how to use these tools well" in a skill. A shared MCP server
-  goes in a committed `.mcp.json` (project scope). [BP, EXT]
+- Name the team's tools rather than documenting them: a CLI is usually enough (pointing Claude at the tool's own
+  help output is enough); use MCP for systems without a CLI; put "how to use these tools well" in a skill. A shared
+  MCP server belongs in the project-scope MCP configuration committed with the repo. [BP, EXT]
 - No IMPORTANT / ALL CAPS: piling on emphasis makes Claude over-apply the rule. A rule that keeps being missed
   needs a hook or a shorter file, not louder words. [BP]
 
-**Where it goes (scopes are added together, never overridden).** Managed policy, user (`~/.claude/CLAUDE.md`),
-project (`./CLAUDE.md` or `./.claude/CLAUDE.md`) and local (`./CLAUDE.local.md`, git-ignored) all load, broadest
-first. When two conflict, Claude may follow either: remove the conflict instead of relying on order. [MEM]
+**Where it goes (scopes are added together, never overridden).** Managed policy, user (CLAUDE.md in the user's Claude
+folder), project (CLAUDE.md at the repo root or in its `.claude` folder) and local (CLAUDE.local.md, git-ignored) all
+load, broadest first. When two conflict, Claude may follow either: remove the conflict instead of relying on order. [MEM]
 
 | Content | Place | Loads |
 |---|---|---|
@@ -60,13 +60,14 @@ requirements, have Claude interview you and write a spec, then build from it in 
 optional for changes you want to review first. Effort, not words like "think hard", sets how long Claude thinks.
 Do not script tool steps the agent already knows (git history, commit and PR). [BP]
 
-**Non-interactive runs (`claude -p`, Agent SDK).** The prompt has no one to ask. [HL, BP]
-- State what done looks like, how it checks its work, what it may touch, what stops it (`--max-turns`,
-  `--max-budget-usd`) and who signs off.
-- Fix the output contract in the prompt ("Reply OK or FAIL", "return nothing else") or use `--json-schema`; the
-  result is in `structured_output`, which is absent when the run ends without valid output, so callers must check.
-- Since v2.1.302 `-p` starts in Manual mode (anything needing approval is denied). `--bare` skips CLAUDE.md, skills,
-  hooks and MCP and is the recommended mode for scripts. Without it, `-p` runs the project's hooks and MCP servers.
+**Non-interactive runs (print mode, Agent SDK).** The prompt has no one to ask. [HL, BP]
+- State what done looks like, how it checks its work, what it may touch, what stops it (turn and budget limits)
+  and who signs off.
+- Fix the output contract in the prompt ("Reply OK or FAIL", "return nothing else") or use the JSON schema option;
+  the result is in `structured_output`, which is absent when the run ends without valid output, so callers must check.
+- Since v2.1.302 print mode starts in Manual mode (anything needing approval is denied). Bare mode skips CLAUDE.md,
+  skills, hooks and MCP and is the recommended mode for scripts. Without it, print mode runs the project's hooks and
+  MCP servers.
 - The Agent SDK uses a minimal system prompt unless you request the `claude_code` preset; it still loads CLAUDE.md
   unless `settingSources` is `[]` [SDK]. Prefer appending to the system prompt over replacing it: replacing drops tool
   guidance and safety instructions.
@@ -80,7 +81,7 @@ Source: https://agents.md
 
 ## OpenAI Codex
 Source: https://learn.chatgpt.com/docs/agent-configuration/agents-md
-- Global file in `~/.codex` (or `CODEX_HOME`), then project files from the Git root down to the working directory.
+- Global file in the user's Codex home folder (relocatable by configuration), then project files from the Git root down to the working directory.
   One file per directory, checked in order `AGENTS.override.md`, `AGENTS.md`, then configured fallbacks.
   Files are concatenated root-down (deeper overrides) and capped by `project_doc_max_bytes` (default 32 KiB).
 
@@ -103,7 +104,7 @@ with `description`, `globs` and `alwaysApply` frontmatter, plus `AGENTS.md`. Con
 `GEMINI.md` is the equivalent convention; see `gemini-open-weight.md`.
 
 ## Not verified
-- Calendar dates for Claude Code v2.1.3, v2.1.81 (`--bare`), v2.1.277 (AGENTS.md, between 2026-09-18 and
+- Calendar dates for Claude Code v2.1.3, v2.1.81 (bare mode), v2.1.277 (AGENTS.md, between 2026-09-18 and
   2026-09-22) and v2.1.302; the docs changelog was not read for each of them.
-- The release that added `--json-schema`, `/goal` and `/verify`.
+- The release that added the JSON schema option, `/goal` and `/verify`.
 - Whether the AGENTS.md default and the 200-line target apply unchanged to every surface (web, cloud sessions).

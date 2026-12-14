@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 (2026-12-14)
+- Directory compliance, text only (the Claude plugin directory's automated review refused the submitted version for
+  "commands in plugin text"). The plugin README no longer has an install section. The references now describe CLI options,
+  environment variables, home-folder paths and configuration file names in plain words instead of quoting them.
+  The guidance itself is unchanged.
+- New structure test that fails if such text returns to any plugin file.
+
 ## 0.5.0 (2026-12-09)
 - `references/agent-files.md`: Claude Code section re-verified against the current official docs (best practices,
   memory, features overview, settings, headless, Agent SDK, changelog). Adds a placement table (CLAUDE.md,
